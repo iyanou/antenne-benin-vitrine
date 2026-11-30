@@ -1627,7 +1627,7 @@
   "meta": {
     "ftth_source": "Observatoire-des-tarifs-FTTH-au-30-septembre-2026.pdf",
     "mobile_source": "Tableau-de-bord-des-Tarifs-mobiles_30-septembre-2026.pdf",
-    "derniere_verification": "2026-11-24",
+    "derniere_verification": "2026-11-30",
     "verifie": true,
     "mobile_periode": "T3_2026",
     "ftth_periode": "T3_2026",

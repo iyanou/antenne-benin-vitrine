@@ -247,7 +247,7 @@
     }
   },
   "meta": {
-    "derniere_verification": "2026-11-24",
+    "derniere_verification": "2026-11-30",
     "verifie": true,
     "dernier_rapport": "T3_2026",
     "note": "Reextrait et recoupe a la main avec chaque rapport PDF le 2026-11-24 (trimestres deduits de la couverture du rapport, plus de l'en-tete). Controle automatique a chaque execution : scraper/validate.py, une extraction incoherente n'est jamais publiee. Corrige : Moov absent de T1 a T3 2026 (libelle sur deux lignes)."
