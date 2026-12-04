@@ -139,6 +139,18 @@
     cursor: pointer; transition: color .15s ease, border-color .15s ease;
   }
   .theme-toggle:hover { color: var(--ink); border-color: var(--ink-muted); }
+  .install-btn {
+    height: 34px; flex: none; border-radius: 8px; padding: 0 12px; gap: 7px;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+    display: flex; align-items: center; cursor: pointer;
+    font: 700 13px/1 Archivo, 'Segoe UI', Arial, sans-serif; letter-spacing: .02em;
+  }
+  .install-btn[hidden] { display: none; }
+  .install-btn svg { width: 15px; height: 15px; }
+  @media (max-width: 720px) {
+    .mast-inner { position: relative; }
+    .install-btn { position: absolute; top: 12px; right: 16px; }
+  }
   .theme-toggle svg { width: 17px; height: 17px; }
   .theme-toggle .icon-moon { display: block; }
   .theme-toggle .icon-sun { display: none; }
@@ -432,6 +444,10 @@
         <a href="#marche">Marché &amp; régulation</a>
         <a href="#qui">Qui suis-je</a>
       </nav>
+      <button class="install-btn" id="install-btn" type="button" hidden title="Ajouter Antenne Bénin à l'écran d'accueil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Installer
+      </button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer entre mode clair et mode sombre" title="Mode clair / sombre">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.7A8.6 8.6 0 0 1 9.3 3.5a8.6 8.6 0 1 0 11.2 11.2z"/></svg>
@@ -2409,5 +2425,28 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
     });
+  })();
+</script>
+<script>
+  // Application installable : cache hors connexion et bouton « Installer » (Android, ordinateur).
+  (function () {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+    const btn = document.getElementById('install-btn');
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferred = e;
+      btn.hidden = false;
+    });
+    btn.addEventListener('click', async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await deferred.userChoice.catch(() => null);
+      deferred = null;
+      btn.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => { btn.hidden = true; });
   })();
 </script>
