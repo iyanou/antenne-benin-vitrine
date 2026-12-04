@@ -330,6 +330,22 @@
   .contact-links { display: flex; flex-wrap: wrap; gap: 16px; }
   .contact-links a { display: inline-flex; align-items: center; gap: 7px; }
   .contact-links img { width: 18px; height: 18px; display: block; }
+  .cta-card {
+    margin-top: 22px; border-radius: 16px; padding: 30px 40px;
+    background: #1E2A4A; color: #FFFFFF; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.08);
+  }
+  .cta-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 10px; color: #FFFFFF; }
+  .cta-card p { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.88); max-width: 720px; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 14px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 9px;
+    font: 700 14px/1 Archivo, 'Segoe UI', Arial, sans-serif; text-decoration: none;
+    background: #FFFFFF; color: #1E2A4A; border: 1px solid #FFFFFF;
+  }
+  .cta-btn.ghost { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,.55); }
+  .cta-btn:hover { opacity: .9; }
+  .cta-card .cta-note { font-size: 13px; color: rgba(255,255,255,.7); }
+  @media (max-width: 720px) { .cta-card { padding: 24px 20px; } .cta-btn { flex: 1 1 100%; justify-content: center; } }
   .tag-group-label {
     display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600;
     text-transform: uppercase; letter-spacing: .05em; color: var(--ink-muted); margin: 24px 0 9px;
@@ -927,6 +943,17 @@
         <span class="profile-tag accent">Java</span>
         <span class="profile-tag accent">Superset</span>
       </div>
+    </div>
+
+    <div class="cta-card" id="contact">
+      <h3>Besoin d'aller plus loin ?</h3>
+      <p>Une analyse sur mesure à partir des données publiques, une intervention dans un événement,
+        une formation, ou simplement une question sur un chiffre de cette page : écrivez-moi.</p>
+      <div class="cta-actions">
+        <a class="cta-btn" href="mailto:eraste.akande@gmail.com?subject=Antenne%20B%C3%A9nin">Écrire un e-mail</a>
+        <a class="cta-btn ghost" href="https://www.linkedin.com/in/iyanou-eraste-akande/" target="_blank" rel="noopener">Me contacter sur LinkedIn</a>
+      </div>
+      <p class="cta-note">Antenne Bénin reste gratuit et indépendant : aucune demande ne change les chiffres publiés ici.</p>
     </div>
   </section>
 
